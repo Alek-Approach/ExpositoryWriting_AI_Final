@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Project — Portfolio Essay &amp; Process Log</title>
+<style>
+  :root {
+    --navy: #1a2a4a;
+    --navy-soft: #243a63;
+    --gold: #c9962e;
+    --gold-soft: #e3c98a;
+    --ink: #22252b;
+    --muted: #5b6270;
+    --line: #e2e6ec;
+    --panel: #f3f6fa;
+    --panel-2: #edf1f7;
+    --paper: #ffffff;
+    --bg: #eef1f5;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .sheet {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--paper);
+    box-shadow: 0 1px 2px rgba(26,42,74,.06), 0 12px 40px rgba(26,42,74,.10);
+  }
+
+  /* ---- Masthead ---- */
+  .masthead {
+    background: var(--navy);
+    color: #fff;
+    padding: 40px 48px 34px;
+    position: relative;
+  }
+  .masthead::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+    background: var(--gold);
+  }
+  .kicker {
+    font-size: 13px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  .masthead h1 {
+    font-size: 40px;
+    line-height: 1.1;
+    margin: 0 0 12px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+  .masthead .sub {
+    margin: 0;
+    color: #c4cde0;
+    font-size: 16px;
+  }
+
+  /* ---- Fact strip ---- */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--line);
+  }
+  .fact {
+    padding: 18px 20px;
+    border-right: 1px solid var(--line);
+  }
+  .fact:last-child { border-right: 0; }
+  .fact .label {
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+  .fact .val {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  /* ---- Body ---- */
+  main { padding: 10px 48px 48px; }
+
+  h2 {
+    font-size: 23px;
+    color: var(--navy);
+    margin: 38px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold);
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+  h3 {
+    font-size: 17px;
+    color: var(--navy);
+    margin: 22px 0 8px;
+    font-weight: 700;
+  }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 18px; }
+  em { color: var(--navy-soft); font-style: italic; }
+
+  ul { margin: 0 0 14px; padding-left: 0; list-style: none; }
+  ul li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 8px;
+  }
+  ul li::before {
+    content: "";
+    position: absolute;
+    left: 2px; top: .62em;
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .note {
+    background: var(--panel);
+    border-left: 4px solid var(--gold);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .note strong { color: var(--navy); }
+
+  /* ---- Agenda / rubric tables ---- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 8px;
+    font-size: 15.5px;
+  }
+  thead th {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    font-weight: 700;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  thead th.num { text-align: center; width: 72px; }
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: var(--panel-2); }
+  td.stage { font-weight: 700; color: var(--navy); white-space: nowrap; }
+  td.num { text-align: center; font-weight: 700; color: var(--navy); }
+  tfoot td {
+    background: var(--gold);
+    color: #fff;
+    font-weight: 800;
+    padding: 10px 14px;
+  }
+  tfoot td.num { text-align: center; }
+
+  /* ---- Topic cards ---- */
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 6px 0 14px;
+  }
+  .topic {
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    border-radius: 7px;
+    padding: 14px 16px;
+    background: #fff;
+  }
+  .topic h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .topic p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .your-topic {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 7px;
+    padding: 14px 18px;
+  }
+  .your-topic strong { color: var(--gold-soft); }
+
+  /* ---- Checklist ---- */
+  .checklist { margin: 4px 0 14px; }
+  .checklist li {
+    padding-left: 30px;
+    margin-bottom: 9px;
+  }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: .18em;
+    width: 15px; height: 15px;
+    border: 2px solid var(--navy);
+    border-radius: 4px;
+    background: #fff;
+  }
+
+  /* ---- Submit steps ---- */
+  .steps {
+    counter-reset: step;
+    margin: 6px 0 4px;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 2px 0 14px 46px;
+    margin: 0;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 0;
+    width: 30px; height: 30px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 14px; top: 32px; bottom: 2px;
+    width: 2px;
+    background: var(--line);
+  }
+  .path {
+    display: inline-block;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 8px;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+
+  /* ---- Download bar ---- */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(26,42,74,.97);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 20px;
+    color: #fff;
+  }
+  .toolbar .who { font-size: 14px; color: #c4cde0; }
+  .toolbar .who b { color: #fff; font-weight: 700; }
+  .btn {
+    appearance: none;
+    border: 0;
+    background: var(--gold);
+    color: #1c1407;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .15s ease;
+  }
+  .btn:hover { background: #d8a943; }
+  .btn:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 2px; }
+  .btn svg { width: 17px; height: 17px; }
+
+  footer.page-foot {
+    padding: 22px 48px 34px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .masthead { padding: 30px 24px 26px; }
+    .masthead h1 { font-size: 30px; }
+    main { padding: 6px 24px 36px; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .fact:nth-child(2) { border-right: 0; }
+    .topics { grid-template-columns: 1fr; }
+    footer.page-foot { padding: 20px 24px 30px; }
+    .toolbar .who { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+
+  /* ---- Print / PDF ---- */
+  @media print {
+    @page { size: Letter; margin: 14mm 15mm; }
+    body { background: #fff; font-size: 11.2pt; line-height: 1.5; }
+    .toolbar { display: none !important; }
+    .sheet { box-shadow: none; max-width: none; margin: 0; }
+    .masthead { padding: 0 0 16px; background: #fff; color: var(--navy); }
+    .masthead::after { display: none; }
+    .masthead { border-bottom: 3px solid var(--gold); }
+    .kicker { color: var(--gold); }
+    .masthead h1 { font-size: 26pt; color: var(--navy); }
+    .masthead .sub { color: var(--muted); }
+    main { padding: 0; }
+    .facts { border: 1px solid var(--line); margin-top: 16px; }
+    .fact { padding: 8px 12px; }
+    h2 { font-size: 15pt; margin-top: 20px; page-break-after: avoid; }
+    h3 { page-break-after: avoid; }
+    table, .topics, .note, .steps, .your-topic { page-break-inside: avoid; }
+    thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    tbody tr:nth-child(even), tfoot td, .masthead, .your-topic,
+    .topic, .note, .fact .label, ul li::before, .steps li::before, .path {
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    footer.page-foot { padding: 16px 0 0; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="toolbar">
+    <span class="who">Expository Writing with AI &nbsp;·&nbsp; <b>Final Project</b></span>
+    <button class="btn" onclick="window.print()" aria-label="Download this assignment as a PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+      </svg>
+      Download PDF
+    </button>
+  </div>
+
+  <header class="masthead">
+    <p class="kicker">Final Project</p>
+    <h1>Portfolio Essay &amp; Process Log</h1>
+    <p class="sub">Expository Writing with AI &nbsp;·&nbsp; Part 4: Portfolio &amp; Reflection &nbsp;·&nbsp; Fall 2026</p>
+  </header>
+
+  <section class="facts">
+    <div class="fact"><p class="label">Work Session</p><p class="val">Week 11 · In class</p></div>
+    <div class="fact"><p class="label">Essay Length</p><p class="val">600–800 words</p></div>
+    <div class="fact"><p class="label">Weight</p><p class="val">40% of final grade</p></div>
+    <div class="fact"><p class="label">Submit On</p><p class="val">QuickSchools</p></div>
+  </section>
+
+  <main>
+
+    <h2>Overview</h2>
+    <p class="lede">This is the capstone of the course — your chance to put every skill you have built into one polished piece of nonfiction writing that is unmistakably your own.</p>
+    <p>You will produce an expository essay of 600–800 words on a topic of your choice, plus a process log that shows how you got there, from first idea to final edit. You will work on it in class during Week 11.</p>
+    <p>The essay shows what you can write. The process log shows <em>how you think</em> — how you planned, where AI helped, where it did not, and why you made the choices you made. Both matter. This is a genuine professional deliverable, not a classroom exercise.</p>
+
+    <h2>Choose Your Topic</h2>
+    <p>Pick a topic you actually care about and can support with evidence — your voice is strongest when you have something to say. Here are three examples to spark ideas:</p>
+    <div class="topics">
+      <div class="topic">
+        <h4>A skill worth learning</h4>
+        <p>Explain why a specific skill — coding, a second language, public speaking — is worth the effort to learn today.</p>
+      </div>
+      <div class="topic">
+        <h4>A change in your field</h4>
+        <p>Analyze how one recent change — a new tool, law, or trend — is reshaping the work in your profession.</p>
+      </div>
+      <div class="topic">
+        <h4>A problem and a fix</h4>
+        <p>Describe a real problem in your community or workplace and make the case for one practical solution.</p>
+      </div>
+    </div>
+    <div class="your-topic">
+      <strong>Better yet — bring your own.</strong> These are only starting points. The strongest essays come from a question <em style="color:#e3c98a">you</em> genuinely want to answer. If you have your own topic, use it.
+    </div>
+
+    <h2>What to Submit</h2>
+    <p>Two things, submitted together as one PDF:</p>
+
+    <h3>1. The Portfolio Essay (600–800 words)</h3>
+    <p>A polished expository essay on your chosen topic. It needs:</p>
+    <ul>
+      <li>A clear thesis that drives the whole essay.</li>
+      <li>Organized paragraphs with strong topic sentences and smooth transitions.</li>
+      <li>Evidence that supports your claims — facts, examples, or reasoning.</li>
+      <li>A voice that sounds like you, not generic AI text.</li>
+    </ul>
+
+    <h3>2. The Process Log</h3>
+    <p>A short record of how you wrote the essay. Include:</p>
+    <ul>
+      <li>Your topic idea and outline.</li>
+      <li>Every AI prompt you used, copied in, with the AI's reply.</li>
+      <li>Why you accepted, changed, or rejected each AI suggestion.</li>
+      <li>One short reflection on how your essay improved along the way.</li>
+    </ul>
+    <div class="note"><strong>No penalty for AI suggestions that didn't help.</strong> Honest notes on what didn't work count just as much. Thinking critically about AI output is the point.</div>
+
+    <h2>How to Submit</h2>
+    <ol class="steps">
+      <li>Finish your essay and process log in one document.</li>
+      <li>Use the <strong>Download PDF</strong> button on this page — or export your document as a PDF — so everything is in a single file.</li>
+      <li>Log in to <strong>QuickSchools</strong> and go to <span class="path">Assignments → Final</span>.</li>
+      <li>Upload your PDF and submit before the end of class in Week 11.</li>
+    </ol>
+
+    <h2>AI Use &amp; Integrity</h2>
+    <ul>
+      <li>Using AI as a documented revision tool is encouraged and expected.</li>
+      <li>State which AI tools you used and how you used them.</li>
+      <li>Submitting AI-written text as your own, without disclosure, is an integrity violation.</li>
+    </ul>
+
+    <h2>Grading Rubric</h2>
+    <p>The final project is worth 40% of your course grade:</p>
+    <table>
+      <thead>
+        <tr><th>Criterion</th><th>What we're looking for</th><th class="num">Points</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="stage">Thesis &amp; focus</td><td>Clear, specific, arguable thesis that drives the essay.</td><td class="num">7</td></tr>
+        <tr><td class="stage">Structure</td><td>Logical order, strong topic sentences, smooth transitions.</td><td class="num">7</td></tr>
+        <tr><td class="stage">Evidence</td><td>Relevant support; ideas are developed, not just stated.</td><td class="num">7</td></tr>
+        <tr><td class="stage">Voice &amp; clarity</td><td>Consistent voice; clear, readable prose.</td><td class="num">5</td></tr>
+        <tr><td class="stage">Process log</td><td>Complete, honest record of your process and AI use.</td><td class="num">9</td></tr>
+        <tr><td class="stage">Critical AI use</td><td>Good reasoning for accepting or rejecting AI suggestions.</td><td class="num">5</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>Total</td><td></td><td class="num">40</td></tr>
+      </tfoot>
+    </table>
+
+    <h2>Before You Submit — Checklist</h2>
+    <ul class="checklist">
+      <li>My essay is 600–800 words.</li>
+      <li>My thesis is clear, and every paragraph supports it.</li>
+      <li>My evidence connects clearly to my claims.</li>
+      <li>My process log has all AI prompts and my reasoning.</li>
+      <li>I stated which AI tools I used and how.</li>
+      <li>I read my essay aloud once to check voice and clarity.</li>
+      <li>I saved it as a PDF and uploaded it to QuickSchools → Assignments → Final.</li>
+    </ul>
+
+    <h2>Tips for a Strong Portfolio Piece</h2>
+    <ul>
+      <li>Let your first draft be rough. Revision is where good writing happens.</li>
+      <li>Give AI one job at a time. "Tighten my transitions" beats "make this better."</li>
+      <li>When AI changes your meaning or flattens your voice, reject it — and note why.</li>
+      <li>The best process logs read like a thinking diary, not a list of steps.</li>
+    </ul>
+
+  </main>
+
+  <footer class="page-foot">
+    Global Access Credential Program &nbsp;·&nbsp; Expository Writing with AI &nbsp;·&nbsp; Fall 2026
+  </footer>
+
+</div>
+</body>
+</html>
